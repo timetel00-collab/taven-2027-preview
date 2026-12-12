@@ -172,7 +172,7 @@ render();
 heroIn.addEventListener('focus',()=>heroIn.placeholder='예) 직원 12명, 회의실 8명, 대표실 1개');
 document.getElementById('heroForm').onsubmit=e=>{e.preventDefault();const v=heroIn.value.trim()||PROMPT;document.getElementById('ai').value=v;plan(v);document.getElementById('estimate').scrollIntoView({behavior:'smooth'})};
 </script><script>
-(function(){const V=[["전체 모습",0,345,1000,615],["제품 형태",215,1165,640,250],["가죽 스티치",500,2440,300,252],["댐핑 서랍",182,2838,303,251],["배선캡",500,2838,300,251],["연출 공간",0,3470,1000,704]],W=1000,H=4174;const g=document.getElementById('gimg'),gal=document.getElementById('gal');let cur=0;
+(function(){const V=[["전체 모습",0,345,1000,615],["제품 형태",172,1168,706,312],["가죽 스티치",500,2440,300,252],["댐핑 서랍",182,2838,303,251],["배선캡",500,2838,300,251],["연출 공간",0,3470,1000,704]],W=1000,H=4174;const g=document.getElementById('gimg'),gal=document.getElementById('gal');let cur=0;
 function bg(el,v){const [,x,y,w,h]=v;el.style.backgroundSize=(W/w*100)+'% auto';el.style.backgroundPosition=(w>=W?0:x/(W-w)*100)+'% '+(y/(H-h)*100)+'%';}
 function show(i){cur=i;const v=V[i];g.style.aspectRatio=v[3]+'/'+v[4];bg(g,v);document.querySelectorAll('#gthumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));}
 document.querySelectorAll('#gthumbs button').forEach((b,i)=>{const t=b.querySelector('.gt');const v=V[i];const sq=Math.min(v[3],v[4]);bg(t,[0,v[1]+(v[3]-sq)/2,v[2]+(v[4]-sq)/2,sq,sq]);b.onclick=()=>show(i);});
