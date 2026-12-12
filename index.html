@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#24221f;--char:#3a3733;--beige:#efe9df;--line:#d9d0c2;--mut:#6f665b;--accent:#9c7b52}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:#faf8f4;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip}html{scroll-behavior:smooth}body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:#faf8f4;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .preview{background:var(--ink);color:#d9cfbf;font-size:12px;text-align:center;padding:6px}
 .util{display:flex;justify-content:flex-end;gap:18px;font-size:12px;color:var(--mut);padding:8px 40px;border-bottom:1px solid var(--line)}
@@ -70,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:50px 40px;display:flex;justify-c
 .float{position:fixed;right:22px;bottom:22px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 @media (max-width:980px){nav,.util{display:none}header{padding:14px 20px}.logo{font-size:22px}.stick{grid-template-columns:1fr;padding:76px 22px 20px;gap:16px;align-content:start}.stage{height:46vh}.prompt{margin-top:14px;padding:14px 16px}.ptext{font-size:16px;min-height:48px}.hero p.sub,.scrollhint{display:none}
-.tiles{grid-template-columns:repeat(3,1fr)}.cfg,.grid2,.tools{grid-template-columns:1fr}#three{height:360px}.wrap{padding:80px 20px}.row{grid-template-columns:52px 1fr auto}.row .p{grid-column:2/4;text-align:left;min-width:0}.row img{width:52px;height:52px}.strip{padding:6px 20px 20px}.sum{position:static}.float{right:14px;bottom:14px}}
+.tiles{grid-template-columns:repeat(3,1fr)}.cfg,.grid2,.tools{grid-template-columns:1fr}#three{height:360px}.wrap{padding:80px 20px}.row{grid-template-columns:52px 1fr auto}.row .p{grid-column:2/4;text-align:left;min-width:0}.row img{width:52px;height:52px}.strip{padding:6px 20px 20px}.steps{flex-direction:row;flex-wrap:wrap;left:10px;right:10px;top:10px;gap:4px}.steps span{font-size:11px;padding:4px 9px}.sum{position:static}.float{right:14px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 @media print{body *{visibility:hidden}#estimate,#estimate *{visibility:visible}#estimate{position:absolute;left:0;top:0;width:100%;background:#fff;color:#000}.ai,.chips,.tier,.qty button,.btns{display:none!important}}
 </style></head><body><div class="preview">미리보기 시안입니다 · 실제 쇼핑몰은 <a href="https://taven.co.kr" style="text-decoration:underline">taven.co.kr</a></div>
