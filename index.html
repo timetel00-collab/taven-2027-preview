@@ -19,7 +19,7 @@ nav{display:flex;gap:34px;font-size:15px}nav a:hover{color:var(--accent)}
 .hero p.sub{margin-top:18px;color:var(--mut);font-size:17px;line-height:1.7}
 .prompt{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 10px 30px rgba(60,50,40,.06);max-width:520px}
 .prompt small{font-size:12px;color:var(--mut);letter-spacing:.08em}
-.ptext{font-size:18px;margin-top:8px;min-height:54px;line-height:1.5}.caret{display:inline-block;width:2px;height:20px;background:var(--ink);vertical-align:-3px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.pin{display:flex;gap:10px;align-items:center;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 14px;background:#fbf9f5}.pin:focus-within{border-color:var(--ink)}.pin input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);outline:0;padding:8px 0}.pin input::placeholder{color:#5c544a}.phint{font-size:12px;color:var(--mut);margin-top:10px}.ptext{font-size:18px;margin-top:8px;min-height:54px;line-height:1.5}.caret{display:inline-block;width:2px;height:20px;background:var(--ink);vertical-align:-3px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
 .stage{position:relative;height:72vh;border-radius:22px;overflow:hidden;background:#f6f2ea;border:1px solid var(--line)}
 .stage svg{width:100%;height:100%}
 .stage .photo{position:absolute;inset:0;background:url('https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/upload/taven_hero_conference.png') center/cover;opacity:0}
@@ -69,7 +69,7 @@ h2{font-size:clamp(26px,3vw,42px);line-height:1.3;word-break:keep-all}
 footer{border-top:1px solid var(--line);padding:50px 40px;display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;gap:20px;flex-wrap:wrap}
 .float{position:fixed;right:22px;bottom:22px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
-@media (max-width:980px){nav,.util{display:none}header{padding:14px 20px}.logo{font-size:22px}.stick{grid-template-columns:1fr;padding:76px 22px 20px;gap:16px;align-content:start}.stage{height:46vh}.prompt{margin-top:14px;padding:14px 16px}.ptext{font-size:16px;min-height:48px}.hero p.sub,.scrollhint{display:none}
+@media (max-width:980px){nav,.util{display:none}header{padding:14px 20px}.logo{font-size:22px}.stick{grid-template-columns:1fr;padding:76px 22px 20px;gap:16px;align-content:start}.stage{height:46vh}.prompt{margin-top:14px;padding:14px 16px}.pin input{font-size:15px}.phint{display:none}.hero p.sub,.scrollhint{display:none}
 .tiles{grid-template-columns:repeat(3,1fr)}.cfg,.grid2,.tools{grid-template-columns:1fr}#three{height:360px}.wrap{padding:80px 20px}.row{grid-template-columns:52px 1fr auto}.row .p{grid-column:2/4;text-align:left;min-width:0}.row img{width:52px;height:52px}.strip{padding:6px 20px 20px}.steps{flex-direction:row;flex-wrap:wrap;left:10px;right:10px;top:10px;gap:4px}.steps span{font-size:11px;padding:4px 9px}.sum{position:static}.float{right:14px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 @media print{body *{visibility:hidden}#estimate,#estimate *{visibility:visible}#estimate{position:absolute;left:0;top:0;width:100%;background:#fff;color:#000}.ai,.chips,.tier,.qty button,.btns{display:none!important}}
@@ -82,7 +82,7 @@ footer{border-top:1px solid var(--line);padding:50px 40px;display:flex;justify-c
  <div><div class="eyebrow">TAVEN OFFICE · 2027</div>
  <h1 class="serif">말 한 줄이면,<br>사무실이 그려집니다.</h1>
  <p class="sub">인원과 공간만 알려주세요. 배치부터 가구 구성, 견적까지<br>한 화면에서 정리해 드립니다.</p>
- <div class="prompt"><small>TAVEN 배치 도우미</small><div class="ptext"><span id="typed"></span><span class="caret"></span></div></div></div>
+ <form class="prompt" id="heroForm"><small>TAVEN 배치 도우미 · 직접 적어 보세요</small><div class="pin"><input id="heroIn" autocomplete="off" aria-label="사무실 조건 입력"><button class="cta" type="submit">구성 보기 →</button></div><p class="phint">아래로 내리면 예시가 자동으로 그려져요</p></form></div>
  <div class="stage"><svg viewBox="0 0 600 420" id="plan"></svg><div class="photo" id="photo"></div>
   <div class="steps"><span>1 · 공간</span><span>2 · 업무석 12</span><span>3 · 회의실</span><span>4 · 대표실</span><span>5 · 완성</span></div>
   <div class="cap" id="cap"><b>완성된 공간 분위기</b>배치도와 이미지는 이해를 돕기 위한 연출이에요</div></div>
@@ -133,9 +133,9 @@ lbl(60,345,'업무 공간 · 12석',G[0]);
 el('rect',{x:420,y:170,width:120,height:44,rx:22,fill:'#7a5536'},G[1]);for(let i=0;i<4;i++){el('circle',{cx:438+i*28,cy:160,r:8,fill:'#3a3733'},G[1]);el('circle',{cx:438+i*28,cy:224,r:8,fill:'#3a3733'},G[1]);}lbl(420,244,'회의실 · 8인',G[1]);
 el('rect',{x:430,y:60,width:90,height:34,rx:3,fill:'#7a5536'},G[2]);el('circle',{cx:475,cy:110,r:10,fill:'#3a3733'},G[2]);el('rect',{x:540,y:44,width:18,height:80,rx:2,fill:'#c9c0b2'},G[2]);lbl(420,132,'대표실',G[2]);
 el('rect',{x:420,y:300,width:120,height:34,rx:14,fill:'#d9cfbf'},G[3]);el('circle',{cx:480,cy:362,r:14,fill:'#efe9df',stroke:'#c9c0b2'},G[3]);lbl(420,292,'라운지',G[3]);
-const typed=document.getElementById('typed'),photo=document.getElementById('photo'),cap=document.getElementById('cap'),steps=[...document.querySelectorAll('.steps span')],hero=document.getElementById('hero');
+const heroIn=document.getElementById('heroIn'),photo=document.getElementById('photo'),cap=document.getElementById('cap'),steps=[...document.querySelectorAll('.steps span')],hero=document.getElementById('hero');
 function onScroll(){const r=hero.getBoundingClientRect();const t=Math.min(1,Math.max(0,-r.top/(hero.offsetHeight-innerHeight)));
- typed.textContent=PROMPT.slice(0,Math.round(PROMPT.length*Math.min(1,t/.25)));
+ if(!heroIn.value&&document.activeElement!==heroIn)heroIn.placeholder='예) '+PROMPT.slice(0,Math.round(PROMPT.length*Math.min(1,Math.max(.12,t/.25))));
  [[.28,.42],[.42,.55],[.55,.66],[.66,.74]].forEach(([a,b],i)=>G[i].setAttribute('opacity',Math.min(1,Math.max(0,(t-a)/(b-a)))));
  const ph=Math.min(1,Math.max(0,(t-.8)/.14));photo.style.opacity=ph;cap.style.opacity=ph;
  const s=t<.28?0:t<.42?1:t<.55?2:t<.66?3:t<.8?3:4;steps.forEach((e,i)=>e.classList.toggle('on',i<=s&&t>.02));}
@@ -155,6 +155,8 @@ document.getElementById('aiform').onsubmit=e=>{e.preventDefault();plan(document.
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.getElementById('ai').value=b.dataset.q;plan(b.dataset.q)});
 document.querySelectorAll('#tier button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tier button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tier=b.dataset.t;render()});
 plan('직원 12명, 회의실 8명, 대표실 1개');
+heroIn.addEventListener('focus',()=>heroIn.placeholder='예) 직원 12명, 회의실 8명, 대표실 1개');
+document.getElementById('heroForm').onsubmit=e=>{e.preventDefault();const v=heroIn.value.trim()||PROMPT;document.getElementById('ai').value=v;plan(v);document.getElementById('estimate').scrollIntoView({behavior:'smooth'})};
 </script><script type="module">
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 const box=document.getElementById('three');const W=()=>box.clientWidth,H=()=>box.clientHeight;
