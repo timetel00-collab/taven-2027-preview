@@ -13,7 +13,7 @@ nav{display:flex;gap:34px;font-size:15px}nav a:hover{color:var(--accent)}
 .cta{display:inline-block;background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;border:0;font-family:inherit;cursor:pointer}
 .cta.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .serif{font-family:'Noto Serif KR',serif;font-weight:600;letter-spacing:-.02em}
-.hero{height:340vh;position:relative}
+.hero{height:260vh;position:relative}
 .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:48px;padding:0 6vw;background:var(--beige)}
 .hero h1{font-size:clamp(32px,4vw,58px);line-height:1.2;word-break:keep-all}
 .hero p.sub{margin-top:18px;color:var(--mut);font-size:17px;line-height:1.7}
@@ -82,7 +82,7 @@ footer{border-top:1px solid var(--line);padding:50px 40px;display:flex;justify-c
  <div><div class="eyebrow">TAVEN OFFICE · 2027</div>
  <h1 class="serif">말 한 줄이면,<br>사무실이 그려집니다.</h1>
  <p class="sub">인원과 공간만 알려주세요. 배치부터 가구 구성, 견적까지<br>한 화면에서 정리해 드립니다.</p>
- <form class="prompt" id="heroForm"><small>TAVEN 배치 도우미 · 직접 적어 보세요</small><div class="pin"><input id="heroIn" autocomplete="off" aria-label="사무실 조건 입력"><button class="cta" type="submit">구성 보기 →</button></div><p class="phint">아래로 내리면 예시가 자동으로 그려져요</p></form></div>
+ <form class="prompt" id="heroForm"><small>TAVEN 배치 도우미 · 직접 적어 보세요</small><div class="pin"><input id="heroIn" autocomplete="off" aria-label="사무실 조건 입력"><button class="cta" type="submit">구성 보기 →</button></div><p class="phint">아래로 내리면 완성된 공간 사진이 나와요</p></form></div>
  <div class="stage"><svg viewBox="0 0 600 420" id="plan"></svg><div class="photo" id="photo"></div>
   <div class="steps"><span>1 · 공간</span><span>2 · 업무석 12</span><span>3 · 회의실</span><span>4 · 대표실</span><span>5 · 완성</span></div>
   <div class="cap" id="cap"><b>완성된 공간 분위기</b>배치도와 이미지는 이해를 돕기 위한 연출이에요</div></div>
@@ -133,12 +133,14 @@ el('rect',{x:420,y:170,width:120,height:44,rx:22,fill:'#7a5536'},G[1]);for(let i
 el('rect',{x:430,y:60,width:90,height:34,rx:3,fill:'#7a5536'},G[2]);el('circle',{cx:475,cy:110,r:10,fill:'#3a3733'},G[2]);el('rect',{x:540,y:44,width:18,height:80,rx:2,fill:'#c9c0b2'},G[2]);lbl(420,132,'대표실',G[2]);
 el('rect',{x:420,y:300,width:120,height:34,rx:14,fill:'#d9cfbf'},G[3]);el('circle',{cx:480,cy:362,r:14,fill:'#efe9df',stroke:'#c9c0b2'},G[3]);lbl(420,292,'라운지',G[3]);
 const heroIn=document.getElementById('heroIn'),photo=document.getElementById('photo'),cap=document.getElementById('cap'),steps=[...document.querySelectorAll('.steps span')],hero=document.getElementById('hero');
-function onScroll(){const r=hero.getBoundingClientRect();const t=Math.min(1,Math.max(0,-r.top/(hero.offsetHeight-innerHeight)));
+let autoT=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){const r=hero.getBoundingClientRect();const t=Math.max(autoT,Math.min(1,Math.max(0,-r.top/(hero.offsetHeight-innerHeight))));
  if(!heroIn.value&&document.activeElement!==heroIn)heroIn.placeholder='예) '+(t<.03?PROMPT:PROMPT.slice(0,Math.round(PROMPT.length*Math.min(1,t/.25))));
  [[.28,.42],[.42,.55],[.55,.66],[.66,.74]].forEach(([a,b],i)=>G[i].setAttribute('opacity',Math.min(1,Math.max(0,(t-a)/(b-a)))));
  const ph=Math.min(1,Math.max(0,(t-.8)/.14));photo.style.opacity=ph;cap.style.opacity=ph;
  const s=t<.28?0:t<.42?1:t<.55?2:t<.66?3:t<.8?3:4;steps.forEach((e,i)=>e.classList.toggle('on',i<=s&&t>.02));}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+(function(){const T0=performance.now(),D=reduce?1:3400;function step(n){autoT=Math.min(.78,(n-T0)/D*.78);onScroll();if(autoT<.78)requestAnimationFrame(step);}requestAnimationFrame(step);})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 let tier='standard';const q={};Object.keys(LBL).forEach(k=>q[k]=0);const won=n=>n.toLocaleString('ko-KR')+'원';
 function render(){const rows=document.getElementById('rows');rows.innerHTML='';let tot=0,cnt=0;
