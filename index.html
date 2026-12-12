@@ -36,7 +36,7 @@ h2{font-size:clamp(26px,3vw,42px);line-height:1.3;word-break:keep-all}
 .tile{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.3s}.tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,50,40,.08)}
 .tile img{aspect-ratio:1;object-fit:contain;background:#fff;padding:14px;width:100%}.tile div{padding:12px 14px 16px;font-size:15px;font-weight:500;display:flex;justify-content:space-between}
 .cfg{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
-#three{height:520px;border-radius:22px;background:radial-gradient(ellipse at 50% 40%,#fff,#ece5d9);border:1px solid var(--line);cursor:grab;position:relative;touch-action:pan-y}
+.gal{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);cursor:zoom-in}.gimg{width:100%;background-image:url(https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/upload/NNEditor/20220104/LD_11.jpg);background-repeat:no-repeat}.gtip{position:absolute;left:14px;bottom:12px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:999px;pointer-events:none}.gthumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}.gthumbs button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:5px;cursor:pointer;font:inherit;color:var(--ink)}.gthumbs button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.gthumbs .gt{display:block;aspect-ratio:1;border-radius:8px;background-image:url(https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/upload/NNEditor/20220104/LD_11.jpg);background-repeat:no-repeat}.gthumbs em{display:block;font-style:normal;font-size:11px;margin-top:4px;color:var(--mut)}.facts{list-style:none;margin-top:22px;border-top:1px solid var(--line)}.facts li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.facts b{width:52px;flex:none;font-weight:500;color:var(--mut)}.price{font-size:34px;font-weight:700;margin-top:22px}.price small{font-size:18px;margin-left:2px}#three{height:520px;border-radius:22px;background:radial-gradient(ellipse at 50% 40%,#fff,#ece5d9);border:1px solid var(--line);cursor:grab;position:relative;touch-action:pan-y}
 #three .tip{position:absolute;left:18px;bottom:14px;font-size:12px;color:var(--mut)}
 .big{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,7vw,104px);line-height:.9}
 .opt{margin-top:26px}.opt h4{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px}
@@ -70,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:50px 40px;display:flex;justify-c
 .float{position:fixed;right:22px;bottom:22px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 @media (max-width:980px){nav,.util{display:none}header{padding:14px 20px}.logo{font-size:22px}.stick{grid-template-columns:1fr;padding:76px 22px 20px;gap:16px;align-content:start}.stage{height:46vh}.prompt{margin-top:14px;padding:14px 16px}.pin input{font-size:15px}.phint{display:none}.hero p.sub,.scrollhint{display:none}
-.tiles{grid-template-columns:repeat(3,1fr)}.cfg,.grid2,.tools{grid-template-columns:1fr}#three{height:360px}.wrap{padding:80px 20px}.row{grid-template-columns:52px 1fr auto}.row .p{grid-column:2/4;text-align:left;min-width:0}.row img{width:52px;height:52px}.strip{padding:6px 20px 20px}.steps{flex-direction:row;flex-wrap:wrap;left:10px;right:10px;top:10px;gap:4px}.steps span{font-size:11px;padding:4px 9px}.sum{position:static}.float{right:14px;bottom:14px}}
+.tiles{grid-template-columns:repeat(3,1fr)}.cfg,.grid2,.tools{grid-template-columns:1fr}.gthumbs{grid-template-columns:repeat(3,1fr)}#three{height:360px}.wrap{padding:80px 20px}.row{grid-template-columns:52px 1fr auto}.row .p{grid-column:2/4;text-align:left;min-width:0}.row img{width:52px;height:52px}.strip{padding:6px 20px 20px}.steps{flex-direction:row;flex-wrap:wrap;left:10px;right:10px;top:10px;gap:4px}.steps span{font-size:11px;padding:4px 9px}.sum{position:static}.float{right:14px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 @media print{body *{visibility:hidden}#estimate,#estimate *{visibility:visible}#estimate{position:absolute;left:0;top:0;width:100%;background:#fff;color:#000}.ai,.chips,.tier,.qty button,.btns{display:none!important}}
 </style></head><body>
@@ -87,7 +87,7 @@ function add(){document.body.appendChild(d);}if(document.body)add();else documen
 <div class="preview">미리보기 시안입니다 · 실제 쇼핑몰은 <a href="https://taven.co.kr" style="text-decoration:underline">taven.co.kr</a></div>
 <div class="util"><a href="https://taven.co.kr/board/index.html">고객센터</a><a href="https://taven.co.kr/board/free/list.html?board_no=1">공지사항</a><a href="https://taven.co.kr/board/product/list.html?board_no=4">상품 후기</a><a href="https://taven.co.kr/member/login.html">로그인</a></div>
 <header><a class="logo" href="#">TAVEN</a>
-<nav><a href="#products">제품</a><a href="#cases">시공사례</a><a href="#estimate">기업·관공서 견적</a><a href="#config">3D 미리보기</a><a href="#tools">공간 플래너</a></nav>
+<nav><a href="#products">제품</a><a href="#cases">시공사례</a><a href="#estimate">기업·관공서 견적</a><a href="#config">대표 책상</a><a href="#tools">공간 플래너</a></nav>
 <a class="cta" href="#estimate">견적 받기</a></header>
 <section class="hero" id="hero"><div class="stick">
  <div><div class="eyebrow">TAVEN OFFICE · 2027</div>
@@ -103,14 +103,16 @@ function add(){document.body.appendChild(d);}if(document.body)add();else documen
  <div class="eyebrow">PRODUCTS</div><h2 class="serif">필요한 가구부터 고르세요</h2>
  <div class="tiles"><a class="tile" href="https://taven.co.kr/product/list.html?cate_no=146"><img loading="lazy" src="https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/product/big/202112/5fc866edc106006493c6bd77d42cb9b0.jpg" alt="책상"><div>책상<span>→</span></div></a><a class="tile" href="https://taven.co.kr/product/list.html?cate_no=147"><img loading="lazy" src="https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/product/big/202205/d5389e0a4720800a53d8a7f1ee992745.jpg" alt="의자"><div>의자<span>→</span></div></a><a class="tile" href="https://taven.co.kr/product/list.html?cate_no=155"><img loading="lazy" src="https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/product/big/202112/d2831c49a8eca72c244e23aba746d194.jpg" alt="회의 테이블"><div>회의 테이블<span>→</span></div></a><a class="tile" href="https://taven.co.kr/product/list.html?cate_no=161"><img loading="lazy" src="https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/product/big/202202/1e481f085e7fa33a922156d5d8d0d9fd.jpg" alt="책장·수납"><div>책장·수납<span>→</span></div></a><a class="tile" href="https://taven.co.kr/product/list.html?cate_no=169"><img loading="lazy" src="https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/product/big/202111/5ea1f18438e2f06af53b9905e3f5fdb2.jpg" alt="소파·라운지"><div>소파·라운지<span>→</span></div></a><a class="tile" href="https://taven.co.kr/product/list.html?cate_no=173"><img loading="lazy" src="https://ecimg.cafe24img.com/pg3682b77372225049/taven/web/product/big/202112/4a091eef3f68dedd8da172202bebdae0.jpg" alt="파티션"><div>파티션<span>→</span></div></a></div>
 </div></section>
-<section id="config" style="background:#f3eee6"><div class="wrap rv"><div class="cfg"><div id="three"><div class="tip">드래그해서 돌려 보세요</div></div>
- <div><div class="eyebrow">3D PREVIEW</div><div class="big">Desk,<br>your way.</div>
-  <p class="lead">상판 색과 크기를 바꾸면 바로 반영돼요. 마음에 드는 조합을 정한 뒤 비슷한 책상을 찾아보세요.</p>
-  <div class="opt"><h4>상판 색</h4><div class="sw" id="sw">
-   <button class="on" data-c="#7a5536" data-t="#2f2c29"><i style="background:#7a5536"></i>월넛</button><button data-c="#c9a77c" data-t="#2f2c29"><i style="background:#c9a77c"></i>오크</button><button data-c="#efebe4" data-t="#cfc9bf"><i style="background:#efebe4"></i>화이트</button><button data-c="#3b3835" data-t="#1e1c1a"><i style="background:#3b3835"></i>차콜</button></div></div>
-  <div class="opt"><h4>가로 길이 (mm)</h4><div class="sw" id="wd"><button data-w="1.2">1200</button><button class="on" data-w="1.4">1400</button><button data-w="1.6">1600</button><button data-w="1.8">1800</button></div></div>
-  <div class="opt" style="display:flex;gap:10px;flex-wrap:wrap"><a class="cta" href="https://taven.co.kr/product/list.html?cate_no=242">직원용 책상 보기</a><a class="cta light" href="https://taven.co.kr/product/list.html?cate_no=246">대표 책상 보기</a></div>
-  <p class="note">3D는 형태와 색을 가늠하기 위한 예시 모델이에요. 실제 상품의 색과 크기는 상품 페이지에서 확인해 주세요.</p></div></div></div></section>
+<section id="config" style="background:#f3eee6"><div class="wrap rv"><div class="cfg">
+ <div><div class="gal" id="gal"><div class="gimg" id="gimg"></div><div class="gtip">사진 위에 마우스를 올리면 크게 보여요</div></div>
+  <div class="gthumbs" id="gthumbs"><button class="on" data-i="0"><span class="gt"></span><em>전체 모습</em></button><button class="" data-i="1"><span class="gt"></span><em>제품 형태</em></button><button class="" data-i="2"><span class="gt"></span><em>가죽 스티치</em></button><button class="" data-i="3"><span class="gt"></span><em>댐핑 서랍</em></button><button class="" data-i="4"><span class="gt"></span><em>배선캡</em></button><button class="" data-i="5"><span class="gt"></span><em>연출 공간</em></button></div></div>
+ <div><div class="eyebrow">SIGNATURE DESK</div><div class="big">LD-11</div>
+  <p class="serif" style="font-size:22px;margin-top:10px">인조가죽 중역 책상 <span style="font-size:14px;color:var(--mut);font-family:'Noto Sans KR'">(쇼핑몰 상품명: 11-2000 책상)</span></p>
+  <ul class="facts"><li><b>크기</b>W2200 × D1960 × H750 mm (상판 2200 × 900)</li><li><b>마감</b>인조가죽, 스티치 마감</li><li><b>서랍</b>댐핑 레일 (천천히 닫힘)</li><li><b>배선</b>상판 배선캡</li><li><b>배치</b>좌·우 구분 없이 사용</li></ul>
+  <div class="price">2,880,000<small>원</small></div>
+  <div class="opt" style="display:flex;gap:10px;flex-wrap:wrap"><a class="cta" target="_blank" href="https://taven.co.kr/product/detail.html?product_no=1831">상품 자세히 보기</a><a class="cta light" target="_blank" href="https://taven.co.kr/product/list.html?cate_no=246">다른 중역 책상</a></div>
+  <p class="note">사진과 정보는 TAVEN 쇼핑몰 상품 페이지 기준이에요. TAVEN 책상 중 판매가가 가장 높은 제품이에요.</p>
+ </div></div></div></section>
 <section class="est" id="estimate"><div class="wrap">
  <div class="eyebrow">INSTANT ESTIMATE</div><h2 class="serif">인원만 적으면, 구성과 금액이 바로 나와요</h2>
  <p class="lead">기업·관공서 단체 구매용 빠른 견적이에요. 수량은 직접 고칠 수 있어요.</p>
@@ -169,29 +171,11 @@ document.querySelectorAll('#tier button').forEach(b=>b.onclick=()=>{document.que
 render();
 heroIn.addEventListener('focus',()=>heroIn.placeholder='예) 직원 12명, 회의실 8명, 대표실 1개');
 document.getElementById('heroForm').onsubmit=e=>{e.preventDefault();const v=heroIn.value.trim()||PROMPT;document.getElementById('ai').value=v;plan(v);document.getElementById('estimate').scrollIntoView({behavior:'smooth'})};
-</script><script type="module">
-import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
-const box=document.getElementById('three');const W=()=>box.clientWidth,H=()=>box.clientHeight;
-const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setSize(W(),H());ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;box.prepend(ren.domElement);
-const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(32,W()/H(),.1,50);cam.position.set(2.6,1.9,3.1);cam.lookAt(0,.45,0);
-scene.add(new THREE.HemisphereLight(0xfff8ee,0xb9ae9e,1.2));const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(2,4,2.5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(3,64),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-const desk=new THREE.Group();scene.add(desk);
-const topM=new THREE.MeshStandardMaterial({color:'#7a5536',roughness:.55}),legM=new THREE.MeshStandardMaterial({color:'#2f2c29',roughness:.4,metalness:.5}),scrM=new THREE.MeshStandardMaterial({color:'#d8cfc1',roughness:.95});
-let width=1.4;
-function build(){desk.clear();const d=.7,h=.72,t=.028;
- const top=new THREE.Mesh(new THREE.BoxGeometry(width,t,d),topM);top.position.y=h;top.castShadow=true;desk.add(top);
- for(const s of [-1,1]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.05,h-t,d*.86),legM);leg.position.set(s*(width/2-.06),(h-t)/2,0);leg.castShadow=true;desk.add(leg);}
- const bar=new THREE.Mesh(new THREE.BoxGeometry(width-.14,.06,.02),legM);bar.position.set(0,h-.09,-d*.38);desk.add(bar);
- const scr=new THREE.Mesh(new THREE.BoxGeometry(width*.96,.32,.018),scrM);scr.position.set(0,h+.18,-d/2+.01);scr.castShadow=true;desk.add(scr);}
-build();
-let rotY=-.5,drag=false,lx=0;
-box.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;box.setPointerCapture(e.pointerId)});
-box.addEventListener('pointermove',e=>{if(drag){rotY+=(e.clientX-lx)*.01;lx=e.clientX}});
-box.addEventListener('pointerup',()=>drag=false);box.addEventListener('pointercancel',()=>drag=false);
-document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');topM.color.set(b.dataset.c);legM.color.set(b.dataset.t)});
-document.querySelectorAll('#wd button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#wd button').forEach(x=>x.classList.remove('on'));b.classList.add('on');width=+b.dataset.w;build()});
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function loop(){if(!drag&&!still)rotY+=.0025;desk.rotation.y=rotY;ren.render(scene,cam);requestAnimationFrame(loop)})();
-addEventListener('resize',()=>{ren.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()});
+</script><script>
+(function(){const V=[["전체 모습",0,290,1000,670],["제품 형태",150,1160,720,330],["가죽 스티치",500,2440,300,252],["댐핑 서랍",182,2838,303,251],["배선캡",500,2838,300,251],["연출 공간",0,3470,1000,704]],W=1000,H=4174;const g=document.getElementById('gimg'),gal=document.getElementById('gal');let cur=0;
+function bg(el,v){const [,x,y,w,h]=v;el.style.backgroundSize=(W/w*100)+'% auto';el.style.backgroundPosition=(w>=W?0:x/(W-w)*100)+'% '+(y/(H-h)*100)+'%';}
+function show(i){cur=i;const v=V[i];g.style.aspectRatio=v[3]+'/'+v[4];bg(g,v);document.querySelectorAll('#gthumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));}
+document.querySelectorAll('#gthumbs button').forEach((b,i)=>{const t=b.querySelector('.gt');const v=V[i];const sq=Math.min(v[3],v[4]);bg(t,[0,v[1]+(v[3]-sq)/2,v[2]+(v[4]-sq)/2,sq,sq]);b.onclick=()=>show(i);});
+gal.addEventListener('mousemove',e=>{const r=gal.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;const [,x,y,w,h]=V[cur];const zw=w/2,zh=h/2;bg(g,[0,x+(w-zw)*px,y+(h-zh)*py,zw,zh]);});
+gal.addEventListener('mouseleave',()=>bg(g,V[cur]));show(0);})();
 </script></body></html>
